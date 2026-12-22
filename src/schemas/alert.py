@@ -11,7 +11,7 @@ class Severity(StrEnum):
 
 class Alert(BaseModel):
     title: str = Field(min_length=1, max_length=256)
-    message: str = Field(default="", max_length=3500)
+    message: str = ""
     severity: Severity = Severity.INFO
     source: str | None = Field(default=None, max_length=128)
 
