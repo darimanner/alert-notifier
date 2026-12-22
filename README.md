@@ -57,6 +57,8 @@ behind a reverse proxy with TLS, otherwise the secret travels in the clear.
 
 ## Connect a source
 
+The secret goes in a custom header, which needs Alertmanager 0.28+ or Grafana 12+.
+
 ### Alertmanager
 
 ```yaml
