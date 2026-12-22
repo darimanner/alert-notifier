@@ -5,9 +5,10 @@ MAX_MESSAGE_UNITS = 4096
 
 
 def _fit(text: str) -> str:
-    encoded = text.encode("utf-16-le")
+    # "replace" covers half of an emoji, which JS callers can send after slicing a string.
+    encoded = text.encode("utf-16-le", "replace")
     if len(encoded) <= MAX_MESSAGE_UNITS * 2:
-        return text
+        return encoded.decode("utf-16-le")
     return encoded[: (MAX_MESSAGE_UNITS - 3) * 2].decode("utf-16-le", "ignore") + "..."
 
 

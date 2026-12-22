@@ -31,6 +31,10 @@ def test_message_is_posted_to_the_bot_api():
     assert json.loads(request.content) == {"chat_id": "42", "text": "hello"}
 
 
+def test_half_of_an_emoji_does_not_break_sending():
+    assert json.loads(send("fire \ud83d").content)["text"] == "fire ?"
+
+
 def test_bot_api_error_is_raised():
     with pytest.raises(httpx.HTTPStatusError):
         send("hello", status_code=429)

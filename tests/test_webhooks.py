@@ -58,6 +58,16 @@ def test_alert_is_forwarded_to_telegram(client, telegram):
     ]
 
 
+def test_long_message_is_accepted(client, telegram):
+    response = client.post(
+        URL,
+        headers={"X-Webhook-Secret": SECRET},
+        json={"title": "Test", "message": "a" * 5000},
+    )
+
+    assert response.status_code == 200
+
+
 def test_alertmanager_group_is_sent_as_one_message(client, telegram):
     response = client.post(
         ALERTMANAGER_URL,
